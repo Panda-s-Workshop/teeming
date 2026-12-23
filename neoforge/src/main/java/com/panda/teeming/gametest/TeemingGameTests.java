@@ -54,6 +54,7 @@ public final class TeemingGameTests {
         FUNCTIONS.register("spawn_caps_config", () -> TeemingGameTests::spawnCapsConfig);
         FUNCTIONS.register("balance_xp_bands", () -> TeemingGameTests::xpBands);
         SpawnTests.register((name, test) -> FUNCTIONS.register(name, () -> test));
+        SpawnEggTests.register((name, test) -> FUNCTIONS.register(name, () -> test));
         FieldGuideTests.register((name, test) -> FUNCTIONS.register(name, () -> test));
         TrophyTests.register((name, test) -> FUNCTIONS.register(name, () -> test));
         AdvancementTests.register((name, test) -> FUNCTIONS.register(name, () -> test));
