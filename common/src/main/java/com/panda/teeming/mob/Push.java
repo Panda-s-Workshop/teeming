@@ -6,7 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Moving another entity from a mechanic (knock back, pull, launch). On 26.3 {@code needsSync} sends motion only to
+ * Moving another entity from a mechanic (knock back, pull, launch). On 26.4.1 {@code needsSync} sends motion only to
  * the other trackers, so a pushed player is also sent their own motion.
  */
 public final class Push {

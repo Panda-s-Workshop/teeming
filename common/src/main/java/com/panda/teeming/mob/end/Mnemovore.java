@@ -294,10 +294,10 @@ public class Mnemovore extends TeemingMonster {
         if (!MechanicEvent.post(this, "steal", player)) return false;
         if (Charms.xpTheftFails(player, random)) return false;
         int lvl = player.experienceLevel;
-        double progress = Mth.clamp(player.experienceProgress, 0.0F, 1.0F);
+        double progress = Math.clamp(player.experienceProgress, 0.0F, 1.0F);
         double before = pointsAt(lvl, progress);
         player.giveExperienceLevels(-LEVELS_PER_BITE);
-        double after = pointsAt(player.experienceLevel, Mth.clamp(player.experienceProgress, 0.0F, 1.0F));
+        double after = pointsAt(player.experienceLevel, Math.clamp(player.experienceProgress, 0.0F, 1.0F));
         int taken = (int) Math.round(before - after);
         memories = saturated(memories, taken);
         levels = saturated(levels, LEVELS_PER_BITE);

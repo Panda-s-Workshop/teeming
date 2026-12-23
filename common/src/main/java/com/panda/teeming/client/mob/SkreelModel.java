@@ -74,7 +74,7 @@ public class SkreelModel extends TeemingModel {
             tail.xScale = 1.0F + 0.3F * k;
             legs(1.15F - 0.6F * k);
         } else if (s.phase == Step.DIVE.ordinal()) {
-            float pitch = Mth.clamp(s.xRot, 40.0F, 90.0F) * DEG;
+            float pitch = Math.clamp(s.xRot, 40.0F, 90.0F) * DEG;
             body.xRot = pitch;                                             // along the dive line
             wings(0.05F, 1.05F, -0.15F, 0.45F);                            // swept back along its sides into a stoop
             head.xRot = -pitch * 0.25F;

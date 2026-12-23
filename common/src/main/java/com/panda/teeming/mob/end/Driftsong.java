@@ -392,7 +392,7 @@ public class Driftsong extends TeemingAnimal {
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        songIn = Mth.clamp(input.getIntOr("SongIn", SONG_EVERY), 0, SONG_EVERY);
+        songIn = Math.clamp(input.getIntOr("SongIn", SONG_EVERY), 0, SONG_EVERY);
         float saved = input.getFloatOr("Course", Float.NaN);
         if (!Float.isNaN(saved)) course = saved;
     }

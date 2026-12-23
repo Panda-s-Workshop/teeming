@@ -65,7 +65,7 @@ public class AbyssAnglerModel extends TeemingModel {
             p.zScale = 0.02F;
             return;
         }
-        p.xRot = (float) Math.asin(Mth.clamp(dy / len, -1.0F, 1.0F));
+        p.xRot = (float) Math.asin(Math.clamp(dy / len, -1.0F, 1.0F));
         p.yRot = (float) Mth.atan2(-dx, -dz);
         p.zRot = 0.0F;
         p.zScale = Math.max(0.02F, len / unit);

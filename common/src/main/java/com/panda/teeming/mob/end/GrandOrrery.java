@@ -464,7 +464,7 @@ public class GrandOrrery extends TeemingMonster {
             hold();
             return;
         }
-        double dy = Mth.clamp(target.getY() + SINK_UP - getY(), -SINK_SPEED, SINK_SPEED);
+        double dy = Math.clamp(target.getY() + SINK_UP - getY(), -SINK_SPEED, SINK_SPEED);
         setDeltaMovement(0.0, dy, 0.0);
     }
 

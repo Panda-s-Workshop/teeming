@@ -41,7 +41,7 @@ public class PearlshellSnailModel extends TeemingModel {
         float rock = Mth.sin(pos * 0.7F) * 0.05F * speed + Mth.sin(t * 0.05F) * 0.01F;
         shell.zRot += rock;
         spire.zRot += rock;
-        head.yRot = Mth.clamp(s.yRot, -40.0F, 40.0F) * DEG * 0.6F;
+        head.yRot = Math.clamp(s.yRot, -40.0F, 40.0F) * DEG * 0.6F;
         head.xRot = s.xRot * DEG * 0.4F;
         float sway = Mth.sin(t * 0.08F) * 0.09F;
         stalkLeft.zRot += sway;
@@ -51,7 +51,7 @@ public class PearlshellSnailModel extends TeemingModel {
         feelerLeft.xRot += Mth.sin(t * 0.11F) * 0.1F;
         feelerRight.xRot += Mth.sin(t * 0.11F + 1.7F) * 0.1F;
 
-        float size = PEARL_SIZE[Mth.clamp(s.stage, 0, PEARL_SIZE.length - 1)];
+        float size = PEARL_SIZE[Math.clamp(s.stage, 0, PEARL_SIZE.length - 1)];
         float shut = 0.0F;
 
         if (s.phase == Step.FEED.ordinal()) {

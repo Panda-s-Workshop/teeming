@@ -378,7 +378,7 @@ public class SporeCannon extends TeemingMonster {
         if (want.lengthSqr() < 1.0E-12 || speed < 1.0E-12) return v;
         Vec3 a = v.scale(1.0 / speed);
         Vec3 b = want.normalize();
-        double cos = Mth.clamp(a.dot(b), -1.0, 1.0);
+        double cos = Math.clamp(a.dot(b), -1.0, 1.0);
         if (Math.acos(cos) <= max) return b.scale(speed);
         Vec3 side = b.subtract(a.scale(cos));
         if (side.lengthSqr() < 1.0E-12) side = Math.abs(a.y) < 0.9 ? a.cross(new Vec3(0, 1, 0)) : a.cross(new Vec3(1, 0, 0));
@@ -481,23 +481,23 @@ public class SporeCannon extends TeemingMonster {
             t = 0.0;
         } else if (a < 1.0E-12) {
             s = 0.0;
-            t = Mth.clamp(f / e, 0.0, 1.0);
+            t = Math.clamp(f / e, 0.0, 1.0);
         } else {
             double c = d1.dot(r);
             if (e < 1.0E-12) {
                 t = 0.0;
-                s = Mth.clamp(-c / a, 0.0, 1.0);
+                s = Math.clamp(-c / a, 0.0, 1.0);
             } else {
                 double b = d1.dot(d2);
                 double denom = a * e - b * b;
-                s = denom > 1.0E-12 ? Mth.clamp((b * f - c * e) / denom, 0.0, 1.0) : 0.0;
+                s = denom > 1.0E-12 ? Math.clamp((b * f - c * e) / denom, 0.0, 1.0) : 0.0;
                 t = (b * s + f) / e;
                 if (t < 0.0) {
                     t = 0.0;
-                    s = Mth.clamp(-c / a, 0.0, 1.0);
+                    s = Math.clamp(-c / a, 0.0, 1.0);
                 } else if (t > 1.0) {
                     t = 1.0;
-                    s = Mth.clamp((b - c) / a, 0.0, 1.0);
+                    s = Math.clamp((b - c) / a, 0.0, 1.0);
                 }
             }
         }
@@ -513,7 +513,7 @@ public class SporeCannon extends TeemingMonster {
         for (Spore s : spores) {
             if (s.popped) continue;
             Vec3 p = s.shot.pos();
-            double t = len2 < 1.0E-12 ? 0.0 : Mth.clamp(p.subtract(from).dot(d) / len2, 0.0, 1.0);
+            double t = len2 < 1.0E-12 ? 0.0 : Math.clamp(p.subtract(from).dot(d) / len2, 0.0, 1.0);
             if (from.add(d.scale(t)).distanceToSqr(p) <= radius * radius && t < bestT) {
                 bestT = t;
                 best = s;
@@ -616,7 +616,7 @@ public class SporeCannon extends TeemingMonster {
         } else {                                                  // the line misses: the point of the box nearest it
             Vec3 c = box.getCenter();
             Vec3 near = from.add(dir.scale(Math.max(0.0, c.subtract(from).dot(dir))));
-            at = new Vec3(Mth.clamp(near.x, box.minX, box.maxX), Mth.clamp(near.y, box.minY, box.maxY), Mth.clamp(near.z, box.minZ, box.maxZ));
+            at = new Vec3(Math.clamp(near.x, box.minX, box.maxX), Math.clamp(near.y, box.minY, box.maxY), Math.clamp(near.z, box.minZ, box.maxZ));
         }
         return at.y >= bulbBase();
     }

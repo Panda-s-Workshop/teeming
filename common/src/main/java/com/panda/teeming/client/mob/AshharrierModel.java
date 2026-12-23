@@ -73,7 +73,7 @@ public class AshharrierModel extends TeemingModel {
             tail.xScale = 1.0F + 0.25F * k;
             legs(1.2F - 0.5F * k);
         } else if (s.phase == Step.DIVE.ordinal()) {
-            float pitch = Mth.clamp(s.xRot, 30.0F, 85.0F) * DEG;
+            float pitch = Math.clamp(s.xRot, 30.0F, 85.0F) * DEG;
             float reach = smooth((s.progress - 0.15F) * 4.0F);             // the talons swing forward for the grab
             body.xRot = pitch;                                             // along the line of the fall
             wings(0.08F, 1.15F, -0.2F, 0.55F);                             // tucked tight along its sides

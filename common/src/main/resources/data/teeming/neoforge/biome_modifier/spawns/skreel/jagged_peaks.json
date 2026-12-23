@@ -16,7 +16,7 @@
   "spawners": [
     {
       "type": "teeming:skreel",
-      "weight": 39,
+      "weight": 50,
       "count": {
         "type": "minecraft:uniform",
         "min_inclusive": 1,

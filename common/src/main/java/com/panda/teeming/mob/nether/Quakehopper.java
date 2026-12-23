@@ -425,7 +425,7 @@ public class Quakehopper extends TeemingMonster {
         if (!MechanicEvent.post(this, "ring_hit", e) || wave == null) return;
         Vec3 from = wave.centre();
         e.hurtServer(level, damageSources().mobAttack(this), RING_DAMAGE);
-        double give = 1.0 - Mth.clamp(e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
+        double give = 1.0 - Math.clamp(e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
         if (give > 0.0) {
             Vec3 out = e.position().subtract(from).multiply(1, 0, 1);
             out = out.lengthSqr() < 1.0E-4 ? new Vec3(0, 0, 1) : out.normalize();
@@ -539,7 +539,7 @@ public class Quakehopper extends TeemingMonster {
          * ground kicked up at every fourth.
          */
         private void draw(ServerLevel level, double r) {
-            int n = Mth.clamp(Mth.ceil(Math.PI * 2.0 * r / 0.75), 6, 60);
+            int n = Math.clamp(Mth.ceil(Math.PI * 2.0 * r / 0.75), 6, 60);
             double turn = level.getRandom().nextDouble() * Math.PI * 2.0 / n;
             for (int i = 0; i < n; i++) {
                 double a = turn + i * Math.PI * 2.0 / n;

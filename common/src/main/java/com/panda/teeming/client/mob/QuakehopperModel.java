@@ -137,8 +137,8 @@ public class QuakehopperModel extends TeemingModel {
             thighs[i].xRot += push * 0.35F * speed;
             feet[i].xRot -= push * 0.2F * speed;
         }
-        head.yRot += Mth.clamp(s.yRot, -40.0F, 40.0F) * DEG * 0.6F;
-        head.xRot += Mth.clamp(s.xRot, -30.0F, 30.0F) * DEG * 0.4F;
+        head.yRot += Math.clamp(s.yRot, -40.0F, 40.0F) * DEG * 0.6F;
+        head.xRot += Math.clamp(s.xRot, -30.0F, 30.0F) * DEG * 0.4F;
         body.y += Mth.sin(t * 0.08F) * 0.15F;                          // breathing at rest
         if (s.attack > 0.0F) {                                        // both hind feet thrown forward, rocking back
             float a = Mth.sin(s.attack * Mth.PI);

@@ -305,8 +305,8 @@ public class Veinleech extends TeemingMonster {
         Vec3 from = mouth(), to = aimPoint(target);
         Vec3 d = to.subtract(from);
         double across = Math.max(1.0E-3, d.horizontalDistance());
-        int len = Mth.clamp((int) Math.round(d.length() * 8.0 / getScale()), 0, LENGTH_MASK);
-        int pitch = Mth.clamp((int) Math.round(Mth.atan2(d.y, across) * Mth.RAD_TO_DEG) + 128, 0, PITCH_MASK);
+        int len = Math.clamp((int) Math.round(d.length() * 8.0 / getScale()), 0, LENGTH_MASK);
+        int pitch = Math.clamp((int) Math.round(Mth.atan2(d.y, across) * Mth.RAD_TO_DEG) + 128, 0, PITCH_MASK);
         for (int i = 0; i < 8; i++) {
             if (i < 7) setBit(LENGTH_BIT + i, (len >> i & 1) != 0);
             setBit(PITCH_BIT + i, (pitch >> i & 1) != 0);

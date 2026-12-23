@@ -22,7 +22,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -581,7 +580,7 @@ public class Underclinger extends TeemingMonster {
     }
 
     private void setThickness(int thick) {
-        int t = Mth.clamp(thick, 1, 3);
+        int t = Math.clamp(thick, 1, 3);
         core().setFlag(THICK_BIT0, (t & 1) != 0);
         core().setFlag(THICK_BIT1, (t & 2) != 0);
     }

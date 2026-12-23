@@ -16,7 +16,7 @@
   "spawners": [
     {
       "type": "teeming:hushwing",
-      "weight": 21,
+      "weight": 27,
       "count": {
         "type": "minecraft:uniform",
         "min_inclusive": 3,

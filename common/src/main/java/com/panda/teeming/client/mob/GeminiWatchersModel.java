@@ -176,7 +176,7 @@ public class GeminiWatchersModel extends TeemingModel {
         beam.x = ex;
         beam.y = ey;
         beam.z = ez;
-        beam.xRot = (float) Math.asin(Mth.clamp(dy / length, -1.0F, 1.0F));
+        beam.xRot = (float) Math.asin(Math.clamp(dy / length, -1.0F, 1.0F));
         beam.yRot = (float) Mth.atan2(-dx, -dz);
         beam.zRot = 0.0F;
         beam.zScale = length / BEAM_LENGTH;

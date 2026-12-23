@@ -344,7 +344,7 @@ public class WarpseedBloom extends TeemingMonster {
      * from the bloom like any mob's projectile (so the shield has to face it).
      */
     private boolean shieldBlocks(ServerLevel level, LivingEntity victim) {
-        return victim.isBlocking() && victim.applyItemBlocking(level, Shot.damage(this), SHIELD_WEIGHT) > 0.0F;
+        return victim.isBlocking() && victim.applyItemBlocking(level, Shot.damage(this), SHIELD_WEIGHT).orElse(0.0F) > 0.0F;
     }
 
     /** Who a seed may throw: players and mobs that portals take, never a creative or spectating player. */
@@ -357,7 +357,7 @@ public class WarpseedBloom extends TeemingMonster {
 
     /** A throw's distance for a roll {@code u} in 0..1: 3 blocks at 0, 6 at 1, evenly between. */
     public static double warpDistance(double u) {
-        return WARP_NEAR + (WARP_FAR - WARP_NEAR) * Mth.clamp(u, 0.0, 1.0);
+        return WARP_NEAR + (WARP_FAR - WARP_NEAR) * Math.clamp(u, 0.0, 1.0);
     }
 
     /**

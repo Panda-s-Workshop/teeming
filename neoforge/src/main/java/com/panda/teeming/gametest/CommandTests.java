@@ -15,6 +15,7 @@ import com.panda.teeming.spawn.TeemingSpawner;
 import com.panda.teeming.spawn.TeemingSpawns;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.ParseContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.level.Level;
@@ -54,7 +55,8 @@ final class CommandTests {
 
     private static int run(GameTestHelper helper, CommandSourceStack source, String command) {
         try {
-            return helper.getLevel().getServer().getCommands().getDispatcher().execute(command, source);
+            return helper.getLevel().getServer().getCommands().parseBox().parse(command, ParseContext.of(source)).unpack()
+                    .executeAll(source, (context, success, result) -> {});
         } catch (CommandSyntaxException e) {
             lastRefusal = e.getMessage();
             return -1;

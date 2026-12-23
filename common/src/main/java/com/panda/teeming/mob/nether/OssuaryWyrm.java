@@ -138,7 +138,7 @@ public class OssuaryWyrm extends TeemingMonster {
 
     /** How far along the path the skull is, {@code progress} (0..1) through a step of the leap. */
     public static double headS(Phase step, float progress) {
-        float p = Mth.clamp(progress, 0.0F, 1.0F);
+        float p = Math.clamp(progress, 0.0F, 1.0F);
         if (step == Step.TELL) return S_TELL * p * p * (3.0 - 2.0 * p);
         if (step == Step.ARC) return S_TELL + p * (S_OUT - S_TELL);
         if (step == Step.FOLLOW) return S_OUT + p * (S_END - S_OUT);
@@ -500,7 +500,7 @@ public class OssuaryWyrm extends TeemingMonster {
         Vec3 went = step > 0.0 ? swimStep(dir, step, steer) : Vec3.ZERO;
         if (went == Vec3.ZERO && target == null && cruise != null) cruise = cruise.yRot(Mth.PI * (0.5F + random.nextFloat()));
         if (went == Vec3.ZERO) step = 0.0;
-        setDeltaMovement(went.x * step, Mth.clamp(top - getY(), -0.5, 0.5), went.z * step);
+        setDeltaMovement(went.x * step, Math.clamp(top - getY(), -0.5, 0.5), went.z * step);
         if (target != null && step == 0.0) face(target.position().subtract(position()));
         else face(went);
         if (step > 0.0 && tickCount % 3 == 0) trail(level);
@@ -649,7 +649,7 @@ public class OssuaryWyrm extends TeemingMonster {
             return;
         }
         double ground = groundAt(getX(), getZ(), getY());
-        double dy = Double.isNaN(ground) ? -FALL : Mth.clamp(ground - getY(), -FALL, 0.5);
+        double dy = Double.isNaN(ground) ? -FALL : Math.clamp(ground - getY(), -FALL, 0.5);
         if (crawlTo == null || tickCount % 20 == 0) crawlTo = nearestMedium();
         Vec3 dir = Vec3.ZERO;
         double step = 0.0;

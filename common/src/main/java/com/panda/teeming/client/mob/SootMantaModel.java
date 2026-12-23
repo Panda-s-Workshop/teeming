@@ -78,7 +78,7 @@ public class SootMantaModel extends TeemingModel {
         wingRight.xRot += WING_TILT;
         wingLeft.xRot += WING_TILT;
         body.y += Mth.sin(beat + Mth.HALF_PI) * 0.6F;
-        body.xRot = Mth.clamp(s.xRot, -30.0F, 30.0F) * DEG * 0.6F;      // nose down in a dive, up in a climb
+        body.xRot = Math.clamp(s.xRot, -30.0F, 30.0F) * DEG * 0.6F;      // nose down in a dive, up in a climb
         tail.yRot = Mth.sin(t * 0.15F) * 0.2F;
         tail.xRot += Mth.sin(t * 0.22F - 1.5F) * 0.08F;
         plume.yRot = Mth.sin(t * 0.3F) * 0.3F;

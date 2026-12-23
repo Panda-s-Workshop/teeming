@@ -195,10 +195,9 @@ public class Levimoth extends TeemingMonster {
         return getY();
     }
 
-    /** Its own dust doesn't lift it. */
-    @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
-        return !effect.is(MobEffects.LEVITATION) && super.canBeAffected(effect);
+    /** Its own dust doesn't lift it: a Levimoth takes no Levitation (asked where vanilla decides what affects whom). */
+    public static boolean refuses(LivingEntity entity, MobEffectInstance effect) {
+        return entity instanceof Levimoth && effect.is(MobEffects.LEVITATION);
     }
 
     @Override

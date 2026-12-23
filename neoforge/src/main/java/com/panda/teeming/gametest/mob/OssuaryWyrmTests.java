@@ -462,7 +462,7 @@ public final class OssuaryWyrmTests {
         for (int i = 1; i < path.size(); i++) {
             Vec3 a = path.get(i - 1), ab = path.get(i).subtract(a);
             double len = ab.lengthSqr();
-            double t = len < 1.0E-9 ? 0.0 : Mth.clamp(p.subtract(a).dot(ab) / len, 0.0, 1.0);
+            double t = len < 1.0E-9 ? 0.0 : Math.clamp(p.subtract(a).dot(ab) / len, 0.0, 1.0);
             best = Math.min(best, a.add(ab.scale(t)).distanceTo(p));
         }
         return best;

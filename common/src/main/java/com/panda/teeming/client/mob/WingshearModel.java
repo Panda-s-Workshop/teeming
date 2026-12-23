@@ -42,7 +42,7 @@ public class WingshearModel extends TeemingModel {
 
     @Override
     protected void animate(TeemingRenderState s, float t, float pos, float speed) {
-        float pitch = Mth.clamp(s.xRot, -60.0F, 80.0F) * DEG;
+        float pitch = Math.clamp(s.xRot, -60.0F, 80.0F) * DEG;
         body.xRot = pitch;
         body.y += Mth.sin(t * 0.2F) * 0.4F;
         // a glide on stiff blades, with a burst of three quick flicks every few seconds
@@ -67,7 +67,7 @@ public class WingshearModel extends TeemingModel {
             tail.xRot -= 0.25F * k;
         } else if (s.phase == Step.DIVE.ordinal()) {
             wings(0.05F, 0.95F, -0.1F, 0.5F);                                  // blades swept back tight along its sides
-            body.xRot = Mth.clamp(s.xRot, -30.0F, 85.0F) * DEG;               // along the dive line
+            body.xRot = Math.clamp(s.xRot, -30.0F, 85.0F) * DEG;               // along the dive line
             head.xRot = 0.0F;
             jaw.xRot = 0.1F;
             tail.xScale = 0.5F;                                                // the fork closed to a spike

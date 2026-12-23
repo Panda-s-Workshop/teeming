@@ -302,7 +302,7 @@ public class ChorusHusk extends TeemingMonster {
 
     /** A teleport's distance for a roll {@code u} in 0..1: 3 blocks at 0, 8 at 1, evenly between. */
     public static double teleportDistance(double u) {
-        return TELEPORT_NEAR + (TELEPORT_FAR - TELEPORT_NEAR) * Mth.clamp(u, 0.0, 1.0);
+        return TELEPORT_NEAR + (TELEPORT_FAR - TELEPORT_NEAR) * Math.clamp(u, 0.0, 1.0);
     }
 
     /**

@@ -481,8 +481,8 @@ public class SoulfireSeer extends TeemingMonster {
     private void showLine(Vec3 from, Vec3 to, boolean isLocked, boolean hit) {
         Vec3 d = to.subtract(from);
         double across = Math.max(1.0E-3, d.horizontalDistance());
-        int len = Mth.clamp((int) Math.round(d.length() * 4.0 / getScale()), 0, FIELD_MASK);
-        int pitch = Mth.clamp((int) Math.round(Mth.atan2(d.y, across) * Mth.RAD_TO_DEG) + 128, 0, FIELD_MASK);
+        int len = Math.clamp((int) Math.round(d.length() * 4.0 / getScale()), 0, FIELD_MASK);
+        int pitch = Math.clamp((int) Math.round(Mth.atan2(d.y, across) * Mth.RAD_TO_DEG) + 128, 0, FIELD_MASK);
         for (int i = 0; i < 8; i++) {
             setBit(LENGTH_BIT + i, (len >> i & 1) != 0);
             setBit(PITCH_BIT + i, (pitch >> i & 1) != 0);

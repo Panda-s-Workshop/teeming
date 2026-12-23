@@ -309,7 +309,7 @@ public class Dunefin extends TeemingMonster {
                 top = next;
             }
         }
-        setDeltaMovement(dir.x * step, Mth.clamp(top - SINK - getY(), -0.3, 0.3), dir.z * step);
+        setDeltaMovement(dir.x * step, Math.clamp(top - SINK - getY(), -0.3, 0.3), dir.z * step);
         face(dir);
         if (step > 0.0 && tickCount % 2 == 0) wake(level, 2, 0.02);
     }
@@ -350,7 +350,7 @@ public class Dunefin extends TeemingMonster {
     /** Holding still under its prey, fin rising, sand pouring off it. */
     private void tellTick(ServerLevel level) {
         LivingEntity target = core().target();
-        setDeltaMovement(0.0, Mth.clamp(top - SINK - getY(), -0.3, 0.3), 0.0);
+        setDeltaMovement(0.0, Math.clamp(top - SINK - getY(), -0.3, 0.3), 0.0);
         if (target != null) face(target.position().subtract(position()));
         if (core().elapsed() % 2 == 0) wake(level, 4, 0.12);
     }

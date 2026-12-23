@@ -97,7 +97,7 @@ public class GatecasterModel extends TeemingModel {
             if (live || length > Gatecaster.TELL_TICKS + Charms.RIFT_EARLY + 2) showGate(flags, live, 0.2F + 0.8F * open, t, tm >= TRACK);
         } else if (s.phase == Step.BOLT.ordinal()) {
             boolean posed = length > Gatecaster.BOLT_TICKS + 2;
-            float u = posed ? 0.2F : Mth.clamp(tm / Gatecaster.BOLT_TICKS, 0.0F, 1.0F);
+            float u = posed ? 0.2F : Math.clamp(tm / Gatecaster.BOLT_TICKS, 0.0F, 1.0F);
             float thrust = 1.0F - smooth((u - 0.3F) / 0.7F);
             float jab = smooth(u / 0.2F) * thrust;
             armRight.xRot -= 0.45F * jab;                                         // the ring thrust forward

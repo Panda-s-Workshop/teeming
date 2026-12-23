@@ -301,7 +301,7 @@ public class MendingCrystalling extends TeemingMonster {
             }
         }
         if (tickCount % 5 == 0) {
-            int ticks = Mth.clamp((int) Math.round(length * 1.5), 4, 20);
+            int ticks = Math.clamp((int) Math.round(length * 1.5), 4, 20);
             level.sendParticles(new TrailParticleOption(to, 0xFF000000 | starColor(), ticks), true, true, from.x, from.y, from.z, 1, 0.0, 0.0, 0.0, 0.0);
         }
         if (tickCount % 8 == 0) {                                                // motes rising round the mob it mends
@@ -442,7 +442,7 @@ public class MendingCrystalling extends TeemingMonster {
     /** Holds where it is, at its hover height. */
     private void hold(ServerLevel level) {
         double y = surfaceBelow(level, getX(), getY() + 1.0, getZ()) + HOVER;
-        setDeltaMovement(getDeltaMovement().multiply(0.6, 0.6, 0.6).add(0, Mth.clamp((y - getY()) * 0.08, -0.04, 0.04), 0));
+        setDeltaMovement(getDeltaMovement().multiply(0.6, 0.6, 0.6).add(0, Math.clamp((y - getY()) * 0.08, -0.04, 0.04), 0));
     }
 
     /** With nothing to do it drifts from spot to spot round where it is, at its hover height. */

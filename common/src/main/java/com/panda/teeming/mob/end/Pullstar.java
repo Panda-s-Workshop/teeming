@@ -501,7 +501,7 @@ public class Pullstar extends TeemingMonster {
             Vec3 ahead = position().add(want.normalize().scale(getBbWidth() * 0.5 + 0.5));
             if (Double.isNaN(groundBelow(ahead.x, ahead.z, getY()))) want = Vec3.ZERO;   // the void ahead: it stops at the brink
         }
-        double vy = Double.isNaN(ground) ? 0.0 : Mth.clamp((ground + HOVER - getY()) * 0.25, -0.08, 0.08);
+        double vy = Double.isNaN(ground) ? 0.0 : Math.clamp((ground + HOVER - getY()) * 0.25, -0.08, 0.08);
         setDeltaMovement(want.x, vy, want.z);
         Vec3 look = hunting ? target.position().subtract(position()) : want;
         if (look.horizontalDistanceSqr() > 1.0E-6) {

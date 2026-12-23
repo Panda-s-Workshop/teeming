@@ -71,7 +71,7 @@ public class SnowrollerModel extends TeemingModel {
         legs[2].xRot -= swing;
         body.zRot += Mth.cos(pos * 0.9F) * 0.06F * speed;
         head.xRot += s.xRot * DEG * 0.6F;
-        head.yRot += Mth.clamp(s.yRot, -50.0F, 50.0F) * DEG * 0.7F;
+        head.yRot += Math.clamp(s.yRot, -50.0F, 50.0F) * DEG * 0.7F;
         tail.yRot += Mth.sin(t * 0.12F) * 0.2F;
         crest.y += Mth.sin(t * 0.07F) * 0.1F;
         if (s.attack > 0.0F) {                                        // a head-butt on a melee hit

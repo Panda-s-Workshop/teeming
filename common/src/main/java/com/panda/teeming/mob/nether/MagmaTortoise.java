@@ -122,7 +122,7 @@ public class MagmaTortoise extends TeemingAnimal {
             return;
         }
         double depth = getFluidHeight(FluidTags.LAVA);
-        double vy = Mth.clamp((depth - getBbHeight() * SINK) * FLOAT_PULL, -MAX_RISE, MAX_RISE);
+        double vy = Math.clamp((depth - getBbHeight() * SINK) * FLOAT_PULL, -MAX_RISE, MAX_RISE);
         Vec3 v = getDeltaMovement();
         Vec3 paddle = paddle();
         setDeltaMovement(v.x + (paddle.x - v.x) * EASE, vy, v.z + (paddle.z - v.z) * EASE);

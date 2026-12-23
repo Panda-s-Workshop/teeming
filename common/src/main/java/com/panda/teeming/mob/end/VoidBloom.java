@@ -373,8 +373,8 @@ public class VoidBloom extends TeemingMonster {
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        radius = Mth.clamp(input.getDoubleOr("StainRadius", START_RADIUS), START_RADIUS, MAX_RADIUS);
-        growIn = Mth.clamp(input.getIntOr("StainGrowIn", GROW_EVERY), 1, GROW_EVERY);
+        radius = Math.clamp(input.getDoubleOr("StainRadius", START_RADIUS), START_RADIUS, MAX_RADIUS);
+        growIn = Math.clamp(input.getIntOr("StainGrowIn", GROW_EVERY), 1, GROW_EVERY);
     }
 
     // ---- state and test hooks --------------------------------------------------------------------------------------
@@ -386,7 +386,7 @@ public class VoidBloom extends TeemingMonster {
 
     /** Sets the stain's radius (kept between 0.5 and 8). Public as a test hook. */
     public void setStainRadius(double r) {
-        radius = Mth.clamp(r, START_RADIUS, MAX_RADIUS);
+        radius = Math.clamp(r, START_RADIUS, MAX_RADIUS);
     }
 
     /** Ticks of being awake until the next growth step. */

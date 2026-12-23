@@ -63,8 +63,8 @@ public class VeinleechModel extends TeemingModel {
         rear.zScale = 1.0F + Mth.sin(w + 2.0F) * 0.1F * speed;
         float breath = 1.0F + Mth.sin(t * 0.12F) * 0.04F;
         scale(sac, breath);
-        neck.yRot = Mth.clamp(s.yRot * DEG * 0.5F, -0.5F, 0.5F);
-        head.xRot = Mth.clamp(s.xRot * DEG * 0.5F, -0.4F, 0.4F);
+        neck.yRot = Math.clamp(s.yRot * DEG * 0.5F, -0.5F, 0.5F);
+        head.xRot = Math.clamp(s.xRot * DEG * 0.5F, -0.4F, 0.4F);
         float teethAngle = TOOTH_REST + Mth.sin(t * 0.2F) * 0.05F;
         if (s.attack > 0.0F) {                                           // the bite: a lunge with the teeth flung open
             float a = Mth.sin(s.attack * Mth.PI);
@@ -92,7 +92,7 @@ public class VeinleechModel extends TeemingModel {
             rearUp(0.75F);
             neck.yRot = 0.0F;
             // the sucker turned square to the victim along the vein
-            head.xRot = Mth.clamp(-pitch - body.xRot - neck.xRot, -1.3F, 1.0F);
+            head.xRot = Math.clamp(-pitch - body.xRot - neck.xRot, -1.3F, 1.0F);
             float since = tm % DRINK;                                    // ticks since the last gulp
             float gulp = (float) Math.exp(-since / 3.0F);
             float flare = 1.2F + 0.15F * gulp;
@@ -208,7 +208,7 @@ public class VeinleechModel extends TeemingModel {
         p.x = c.x;
         p.y = c.y;
         p.z = c.z;
-        p.xRot = (float) Math.asin(Mth.clamp(dir.y, -1.0F, 1.0F));
+        p.xRot = (float) Math.asin(Math.clamp(dir.y, -1.0F, 1.0F));
         p.yRot = (float) Mth.atan2(-dir.x, -dir.z);
         p.zRot = 0.0F;
     }

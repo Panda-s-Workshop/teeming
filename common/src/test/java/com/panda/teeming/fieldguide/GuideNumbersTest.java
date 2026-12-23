@@ -144,7 +144,7 @@ class GuideNumbersTest {
 
         // the End: the numbers the balance pass changed, and their neighbours on the same pages
         guide("shardling_colossus", "One blow of " + hearts(ShardlingColossus.SPLIT_HIT) + " or more");
-        // The blows its page names, by 26.3's melee numbers: a weapon deals 1 + its tool's base + its material's bonus;
+        // The blows its page names, by 26.4.1's melee numbers: a weapon deals 1 + its tool's base + its material's bonus;
         // a fully charged critical hit multiplies that by 1.5 and Sharpness adds 0.5 a level + 0.5 after, unmultiplied;
         // a mace smash (a fall of more than 1.5 blocks) adds 4 a block fallen over the first three.
         float netheriteSword = 1 + 3 + 4, weakestAxe = 1 + 7 + 1, woodOrGoldAxe = 1 + 6 + 0, mace = 1 + 5, sharpnessV = 3;

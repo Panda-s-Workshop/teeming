@@ -262,7 +262,7 @@ public class SnapmawBloom extends TeemingMonster {
         double pitch = 0.0;
         if (target != null) {
             double flat = Math.max(0.5, Math.hypot(target.getX() - m.x, target.getZ() - m.z));
-            pitch = Mth.clamp(Math.atan2(target.getY(0.5) - m.y, flat), -MAX_PITCH, MAX_PITCH);
+            pitch = Math.clamp(Math.atan2(target.getY(0.5) - m.y, flat), -MAX_PITCH, MAX_PITCH);
         }
         Vec3 f = forward();
         seeds.fire(Shot.Path.line(m, new Vec3(f.x * Math.cos(pitch), Math.sin(pitch), f.z * Math.cos(pitch)), SEED_SPEED, RANGE));

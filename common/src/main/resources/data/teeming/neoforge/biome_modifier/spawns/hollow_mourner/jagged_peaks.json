@@ -16,7 +16,7 @@
   "spawners": [
     {
       "type": "teeming:hollow_mourner",
-      "weight": 59,
+      "weight": 74,
       "count": {
         "type": "minecraft:uniform",
         "min_inclusive": 1,

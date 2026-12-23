@@ -80,7 +80,7 @@ public class PyreHeraldModel extends TeemingModel {
             fire.yScale *= 1.0F + 0.4F * k;
         } else if (s.phase == Step.RALLY.ordinal()) {
             float k = 1.0F - smooth(s.progress);
-            float thrust = Mth.sin(Mth.clamp(s.progress * 2.0F, 0.0F, 1.0F) * Mth.PI) * 0.12F;
+            float thrust = Mth.sin(Math.clamp(s.progress * 2.0F, 0.0F, 1.0F) * Mth.PI) * 0.12F;
             body.xRot -= 0.38F * k + thrust;
             armRight.xRot = Mth.lerp(k, armRight.xRot, RAISED);
             armLeft.xRot = Mth.lerp(k, armLeft.xRot, -1.6F);

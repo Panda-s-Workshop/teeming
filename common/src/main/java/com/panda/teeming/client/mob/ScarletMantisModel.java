@@ -90,8 +90,8 @@ public class ScarletMantisModel extends TeemingModel {
 
     /** The head turns to what it watches; the antennae twitch; the abdomen breathes. */
     private void look(TeemingRenderState s, float t) {
-        head.yRot += Mth.clamp(s.yRot, -50.0F, 50.0F) * DEG * 0.8F;
-        head.xRot += Mth.clamp(s.xRot, -30.0F, 30.0F) * DEG * 0.6F;
+        head.yRot += Math.clamp(s.yRot, -50.0F, 50.0F) * DEG * 0.8F;
+        head.xRot += Math.clamp(s.xRot, -30.0F, 30.0F) * DEG * 0.6F;
         antennaLeft.xRot += Mth.sin(t * 0.13F) * 0.08F;
         antennaRight.xRot += Mth.sin(t * 0.11F + 1.3F) * 0.08F;
         abdomen.xRot += Mth.sin(t * 0.07F) * 0.03F;

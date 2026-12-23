@@ -68,8 +68,8 @@ public class WeeplingBroodmotherModel extends TeemingModel {
         abdomen.zRot += Mth.sin(w * 0.5F + 1.0F) * 0.04F * speed;
         float breath = 1.0F + Mth.sin(t * 0.08F) * 0.025F;
         scale(abdomen, breath);
-        head.yRot = Mth.clamp(s.yRot * DEG, -0.5F, 0.5F);
-        head.xRot = Mth.clamp(s.xRot * DEG * 0.5F, -0.3F, 0.3F);
+        head.yRot = Math.clamp(s.yRot * DEG, -0.5F, 0.5F);
+        head.xRot = Math.clamp(s.xRot * DEG * 0.5F, -0.3F, 0.3F);
         float jaw = 0.1F + Mth.sin(t * 0.15F) * 0.05F;                    // mandibles twitching
         if (s.attack > 0.0F) {                                             // the bite: a lunge with the mandibles flung wide
             float a = Mth.sin(s.attack * Mth.PI);
@@ -135,7 +135,7 @@ public class WeeplingBroodmotherModel extends TeemingModel {
         weepling.yScale = 1.0F + 0.05F * sob;                               // sobbing: the body heaves
         weepling.xScale = 1.0F - 0.03F * sob;
         weepling.zScale = 1.0F - 0.03F * sob;
-        weepling.yRot = Mth.clamp(s.yRot * DEG, -0.6F, 0.6F) * 0.5F;
+        weepling.yRot = Math.clamp(s.yRot * DEG, -0.6F, 0.6F) * 0.5F;
         weepling.xRot = 0.08F * speed;
         if (s.attack > 0.0F) {                                             // the bite: a lunge forward and down
             float a = Mth.sin(s.attack * Mth.PI);

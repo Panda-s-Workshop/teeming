@@ -1,0 +1,27 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#teeming:spawns_gate/hushwing/ice_caves",
+      [
+        "minecraft:ice_caves"
+      ],
+      {
+        "type": "neoforge:not",
+        "value": "#teeming:spawns_excluded/hushwing/ice_caves"
+      }
+    ]
+  },
+  "spawners": [
+    {
+      "type": "teeming:hushwing",
+      "weight": 21,
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 3,
+        "max_inclusive": 4
+      }
+    }
+  ]
+}

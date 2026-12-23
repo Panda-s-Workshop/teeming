@@ -384,7 +384,7 @@ public class SootManta extends TeemingMonster {
         Vec3 v = getDeltaMovement().lerp(to, ease);
         setDeltaMovement(v);
         if (v.horizontalDistanceSqr() > 4.0E-4) face(v);
-        setXRot((float) Mth.clamp(-Math.toDegrees(Math.atan2(v.y, Math.max(0.05, v.horizontalDistance()))), -30.0, 30.0));
+        setXRot((float) Math.clamp(-Math.toDegrees(Math.atan2(v.y, Math.max(0.05, v.horizontalDistance()))), -30.0, 30.0));
     }
 
     private void face(Vec3 dir) {

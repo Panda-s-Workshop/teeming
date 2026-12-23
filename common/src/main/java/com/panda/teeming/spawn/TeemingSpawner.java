@@ -609,7 +609,7 @@ public final class TeemingSpawner {
     }
 
     private static boolean inStructure(ServerLevel level, BlockPos pos, ResourceKey<Structure> structure) {
-        return level.structureManager().getStructureWithPieceAt(pos, holder -> holder.is(structure)).isValid();
+        return level.structureManager().getStructureWithPieceAt(pos, holder -> holder.is(structure)) != null;
     }
 
     private static boolean openBelow(ServerLevel level, BlockPos pos) {

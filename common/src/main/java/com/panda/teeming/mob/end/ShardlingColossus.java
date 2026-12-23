@@ -370,7 +370,7 @@ public class ShardlingColossus extends TeemingMonster {
 
     /** Whether a hitbox lies in the slam: its nearest point within {@code reach} across the ground, inside the arc, at its feet' height. */
     private boolean inReach(AABB box, double reach, Vec3 ahead, double cos) {
-        double nx = Mth.clamp(getX(), box.minX, box.maxX), nz = Mth.clamp(getZ(), box.minZ, box.maxZ);
+        double nx = Math.clamp(getX(), box.minX, box.maxX), nz = Math.clamp(getZ(), box.minZ, box.maxZ);
         double dx = nx - getX(), dz = nz - getZ();
         if (dx * dx + dz * dz > reach * reach) return false;
         if (box.maxY < getY() - 0.5 || box.minY > getY() + getBbHeight()) return false;

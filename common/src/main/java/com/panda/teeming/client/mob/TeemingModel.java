@@ -50,7 +50,7 @@ public abstract class TeemingModel extends EntityModel<TeemingRenderState> {
     protected abstract void animate(TeemingRenderState s, float t, float pos, float speed);
 
     protected static float smooth(float a) {
-        a = Mth.clamp(a, 0.0F, 1.0F);
+        a = Math.clamp(a, 0.0F, 1.0F);
         return a * a * (3.0F - 2.0F * a);
     }
 

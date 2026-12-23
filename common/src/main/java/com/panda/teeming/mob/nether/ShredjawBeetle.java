@@ -249,7 +249,7 @@ public class ShredjawBeetle extends TeemingMonster {
     private void closeJaws(ServerLevel level, @Nullable LivingEntity target) {
         boolean reaches = valid(target) && gapTo(target) <= BITE_REACH && inFront(target);
         float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
-        if (reaches && target.applyItemBlocking(level, damageSources().mobAttack(this), damage) > 0.0F) {
+        if (reaches && target.applyItemBlocking(level, damageSources().mobAttack(this), damage).orElse(0.0F) > 0.0F) {
             blocked(level, target);
             return;
         }

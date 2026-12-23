@@ -72,8 +72,8 @@ public class ShredjawBeetleModel extends TeemingModel {
     }
 
     private void idle(TeemingRenderState s, float t) {
-        head.yRot = Mth.clamp(s.yRot, -30.0F, 30.0F) * DEG * 0.5F;
-        head.xRot = Mth.clamp(s.xRot, -20.0F, 20.0F) * DEG * 0.5F;
+        head.yRot = Math.clamp(s.yRot, -30.0F, 30.0F) * DEG * 0.5F;
+        head.xRot = Math.clamp(s.xRot, -20.0F, 20.0F) * DEG * 0.5F;
         float scissor = (float) Math.pow(Math.max(0.0F, Mth.sin(t * 0.06F)), 4.0) * 0.18F;   // now and then the jaws work
         jawLeft.yRot -= scissor;
         jawRight.yRot += scissor;

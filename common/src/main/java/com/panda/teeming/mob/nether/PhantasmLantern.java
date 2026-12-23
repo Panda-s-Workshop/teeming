@@ -440,7 +440,7 @@ public class PhantasmLantern extends TeemingMonster {
     /** Holds where it is, at its hover height. */
     private void hold(ServerLevel level) {
         double y = surfaceBelow(level, getX(), getY() + 1.0, getZ()) + HOVER;
-        setDeltaMovement(getDeltaMovement().multiply(0.6, 0.6, 0.6).add(0, Mth.clamp((y - getY()) * 0.08, -0.04, 0.04), 0));
+        setDeltaMovement(getDeltaMovement().multiply(0.6, 0.6, 0.6).add(0, Math.clamp((y - getY()) * 0.08, -0.04, 0.04), 0));
     }
 
     /** With no target it drifts from spot to spot round where it is, at its hover height. */

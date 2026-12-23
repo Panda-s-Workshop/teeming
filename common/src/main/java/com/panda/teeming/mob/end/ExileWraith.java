@@ -383,7 +383,7 @@ public class ExileWraith extends TeemingMonster {
 
     /** An exile's distance for a roll {@code u} in 0..1: 24 blocks at 0, 48 at 1, evenly between. */
     public static double exileDistance(double u) {
-        return EXILE_NEAR + (EXILE_FAR - EXILE_NEAR) * Mth.clamp(u, 0.0, 1.0);
+        return EXILE_NEAR + (EXILE_FAR - EXILE_NEAR) * Math.clamp(u, 0.0, 1.0);
     }
 
     /**
@@ -391,7 +391,7 @@ public class ExileWraith extends TeemingMonster {
      * turn, nearer first, every one within {@link #EXILE_NEAR}..{@link #EXILE_FAR}.
      */
     public static double[] distances(double first) {
-        double d = Mth.clamp(first, EXILE_NEAR, EXILE_FAR);
+        double d = Math.clamp(first, EXILE_NEAR, EXILE_FAR);
         List<Double> out = new ArrayList<>();
         out.add(d);
         for (int k = 1; ; k++) {

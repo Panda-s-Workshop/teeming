@@ -541,9 +541,9 @@ public class Gatecaster extends TeemingMonster {
             Vec3 view = Vec3.directionFromRotation(0.0F, victim.getYHeadRot());
             Vec3 to = at.subtract(victim.position());
             to = new Vec3(to.x, 0.0, to.z).normalize();
-            angle = Math.acos(Mth.clamp(to.dot(view), -1.0, 1.0));
+            angle = Math.acos(Math.clamp(to.dot(view), -1.0, 1.0));
         }
-        return blocks.resolveBlockedDamage(source, amount, angle) >= amount - 1.0E-4F;
+        return blocks.resolveBlockedDamage(source, amount, angle).orElse(0.0F) >= amount - 1.0E-4F;
     }
 
     // ---- turned back: the counter's reward ---------------------------------------------------------------------------

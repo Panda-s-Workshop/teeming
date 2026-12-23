@@ -78,7 +78,7 @@ public class HushwingModel extends TeemingModel {
             legRight.xRot += 0.4F;
             legLeft.xRot += 0.4F;
         } else if (s.phase == Step.BITE.ordinal()) {
-            float k = Mth.sin(Mth.clamp(s.progress, 0.0F, 1.0F) * Mth.PI);
+            float k = Mth.sin(Math.clamp(s.progress, 0.0F, 1.0F) * Mth.PI);
             ears(-0.6F * k, 0.35F * k, 0.0F, 0.0F);                        // flattened back
             body.xRot = 30.0F * DEG * k;
             head.xRot += 0.7F * k;                                         // the head thrown into the bite

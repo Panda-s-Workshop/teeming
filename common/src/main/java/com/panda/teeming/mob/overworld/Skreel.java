@@ -198,7 +198,7 @@ public class Skreel extends TeemingMonster {
         Vec3 to = want.subtract(position());
         Vec3 across = new Vec3(to.x, 0, to.z);
         if (across.length() > CIRCLE_SPEED) across = across.normalize().scale(CIRCLE_SPEED);
-        double up = Mth.clamp(to.y * 0.25, -CLIMB_SPEED, CLIMB_SPEED);
+        double up = Math.clamp(to.y * 0.25, -CLIMB_SPEED, CLIMB_SPEED);
         Vec3 v = getDeltaMovement();
         setDeltaMovement(Mth.lerp(0.35, v.x, across.x), up, Mth.lerp(0.35, v.z, across.z));
         face(getDeltaMovement().multiply(1, 0, 1), 0.0F);

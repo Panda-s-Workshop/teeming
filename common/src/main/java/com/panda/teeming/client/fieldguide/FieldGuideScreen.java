@@ -19,14 +19,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -35,6 +35,8 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 /**
  * The Field Guide: an open book. Left page: tabs Overworld / Nether / End with seen and trophy counts, and the tab's
@@ -200,7 +202,7 @@ public class FieldGuideScreen extends Screen {
     }
 
     private void clampTop() {
-        top = Mth.clamp(top, 0, Math.max(0, entries(TABS[tab]).size() - ROWS));
+        top = Math.clamp(top, 0, Math.max(0, entries(TABS[tab]).size() - ROWS));
     }
 
     /** Selects a tab and an entry directly (the harness pages through the book this way). */
@@ -209,7 +211,7 @@ public class FieldGuideScreen extends Screen {
     }
 
     public void show(int tab, int entry, int side) {
-        this.tab = Mth.clamp(tab, 0, TABS.length - 1);
+        this.tab = Math.clamp(tab, 0, TABS.length - 1);
         this.selected = Math.max(0, entry);
         this.side = side;
         reveal(selected);
@@ -218,7 +220,7 @@ public class FieldGuideScreen extends Screen {
     /** The right page's side shown, kept within the shown creature's sides. */
     public int side() {
         Entry mob = shown();
-        return mob == null ? 0 : Mth.clamp(side, 0, sides(mob).size() - 1);
+        return mob == null ? 0 : Math.clamp(side, 0, sides(mob).size() - 1);
     }
 
     private Entry shown() {
@@ -349,7 +351,7 @@ public class FieldGuideScreen extends Screen {
         /** A paragraph of the creature's {@code section} text, wrapped to the page, under its heading if it has one. */
         void para(String section, String heading, int colour, Entry mob) {
             List<String> lines = font.getSplitter().splitLines(Component.translatable("guide.teeming." + mob.id() + "." + section), R_W, Style.EMPTY)
-                    .stream().map(FormattedText::getString).toList();
+                    .stream().map(line -> line.getString(Integer.MAX_VALUE)).toList();
             if (heading != null) {
                 Component label = Component.translatable("screen.teeming.field_guide." + heading);
                 gap(HEAD_H + Math.min(HEAD_KEEP, lines.size()) * LINE_H);
@@ -402,7 +404,7 @@ public class FieldGuideScreen extends Screen {
     /** Moves the selection {@code step} rows; a page's step scrolls the page with it, so the selection keeps its place on it. */
     private void move(int step) {
         int size = entries(TABS[tab]).size();
-        int to = Mth.clamp(Math.min(selected, size - 1) + step, 0, size - 1);
+        int to = Math.clamp(Math.min(selected, size - 1) + step, 0, size - 1);
         if (Math.abs(step) >= ROWS) {
             top += step;
             clampTop();
@@ -467,14 +469,16 @@ public class FieldGuideScreen extends Screen {
     // ---- drawing --------------------------------------------------------------------------------------------
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractBackground(g, mx, my, partial);
-        g.blit(RenderPipelines.GUI_TEXTURED, BOOK, x0, y0, 0, 0, W, H, 512, 256);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
+        g.blit(GuiPipeline.TEXTURED, BOOK, x0, y0, 0, 0, W, H, 512, 256);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractRenderState(g, mx, my, partial);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
+        int mx = g.mouseX(), my = g.mouseY();
+        float partial = g.partialTicks();
         FieldGuideProgress p = progress();
         drawLeft(g, p, mx, my);
         List<Entry> list = entries(TABS[tab]);
@@ -520,7 +524,7 @@ public class FieldGuideScreen extends Screen {
     private void drawRight(GuiGraphicsExtractor g, FieldGuideProgress p, Entry mob, float partial, int mx, int my) {
         int x = x0 + R_X, y = y0 + MODEL_Y;
         if (!p.hasSeen(mob.id())) {
-            g.blit(RenderPipelines.GUI_TEXTURED, silhouette(mob), x + (R_W - SILHOUETTE_W) / 2, y + 1, 0, 0, SILHOUETTE_W, SILHOUETTE_H,
+            g.blit(GuiPipeline.TEXTURED, silhouette(mob), x + (R_W - SILHOUETTE_W) / 2, y + 1, 0, 0, SILHOUETTE_W, SILHOUETTE_H,
                     SILHOUETTE_W, SILHOUETTE_H);
             int ty = y + MODEL_H + 3;
             centered(g, Component.translatable("screen.teeming.field_guide.unknown"), x + R_W / 2, ty, INK);
@@ -537,8 +541,7 @@ public class FieldGuideScreen extends Screen {
                     if (portrait != null) {
                         int scale = (int) Math.max(8, Math.min(30, 46 / Math.max(mob.height(), mob.width() * 0.9F)));
                         float spin = Mth.sin((ticks + partial) * 0.04F) * 70.0F;
-                        InventoryScreen.extractEntityInInventoryFollowsMouse(g, x, py, x + R_W, py + MODEL_H, scale, 0.0625F,
-                                x + R_W / 2.0F + spin, py + MODEL_H / 2.0F, portrait);
+                        drawPortrait(g, x, py, x + R_W, py + MODEL_H, scale, spin, portrait);
                     }
                 }
                 case NAME -> {                                   // an owned trophy: the name and the crown, centred together
@@ -561,9 +564,30 @@ public class FieldGuideScreen extends Screen {
         }
     }
 
+    /**
+     * The creature in the box, turned {@code spin} pixels' worth to the side: vanilla's inventory portrait, which only
+     * turns to the mouse, with the turn given instead.
+     */
+    private <T extends LivingEntity> void drawPortrait(GuiGraphicsExtractor g, int left, int top, int right, int bottom, float size, float spin, T mob) {
+        EntityRenderState state = minecraft.getEntityRenderDispatcher().getRenderer(mob).createRenderState(mob, 1.0F);
+        state.shadowPieces.clear();
+        state.outlineColor = 0;
+        if (state instanceof LivingEntityRenderState living) {
+            float turn = (float) Math.atan(-spin / 40.0F) * 20.0F;
+            living.bodyRot = 180.0F + turn;
+            living.yRot = turn;
+            living.xRot = 0.0F;
+            living.boundingBoxWidth /= living.scale;
+            living.boundingBoxHeight /= living.scale;
+            living.scale = 1.0F;
+        }
+        Vector3f lift = new Vector3f(0.0F, state.boundingBoxHeight / 2.0F + 0.0625F, 0.0F);
+        g.entity(state, size, lift, new Quaternionf().rotateZ(Mth.PI), new Quaternionf(), left, top, right, bottom);
+    }
+
     /** The trophy crown, its top on the cap line of text drawn at {@code y}. */
     private void crown(GuiGraphicsExtractor g, int x, int y) {
-        g.blit(RenderPipelines.GUI_TEXTURED, BOOK, x, y, CROWN_U, CROWN_V, CROWN_W, CROWN_H, 512, 256);
+        g.blit(GuiPipeline.TEXTURED, BOOK, x, y, CROWN_U, CROWN_V, CROWN_W, CROWN_H, 512, 256);
     }
 
     /** Centred ink without a shadow (shadows smear on parchment). */

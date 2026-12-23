@@ -1,7 +1,6 @@
 package com.panda.teeming.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
@@ -21,10 +20,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -50,40 +52,47 @@ public final class TeemingCommand {
 
     private static final DynamicCommandExceptionType UNKNOWN_MOB = new DynamicCommandExceptionType(
             id -> Component.translatable("commands.teeming.unknown_mob", id));
-    private static final SuggestionProvider<CommandSourceStack> MOBS = (c, b) -> SharedSuggestionProvider.suggest(RosterStats.ALL.stream().map(RosterStats.Entry::id), b);
-    private static final SuggestionProvider<CommandSourceStack> MOBS_OR_ALL = (c, b) -> SharedSuggestionProvider.suggest(
-            Stream.concat(Stream.of(ALL), RosterStats.ALL.stream().map(RosterStats.Entry::id)), b);
-    private static final SuggestionProvider<CommandSourceStack> LOOKS = (c, b) -> {
+    private static final SuggestionProvider<CommandSourceStack> MOBS = SuggestionProviders.serverOnly(
+            (server, c, b) -> SuggestionContext.suggest(RosterStats.ALL.stream().map(RosterStats.Entry::id), b));
+    private static final SuggestionProvider<CommandSourceStack> MOBS_OR_ALL = SuggestionProviders.serverOnly((server, c, b) -> SuggestionContext.suggest(
+            Stream.concat(Stream.of(ALL), RosterStats.ALL.stream().map(RosterStats.Entry::id)), b));
+    private static final SuggestionProvider<CommandSourceStack> LOOKS = SuggestionProviders.serverOnly((server, c, b) -> {
         try {
-            if (EntityArgument.getEntity(c, "entity") instanceof TeemingCreature creature) {
-                return SharedSuggestionProvider.suggest(Looks.of(creature.mobId()).stream().map(LookDef::id), b);
+            if (EntityArgument.getEntity(onServer(c), "entity") instanceof TeemingCreature creature) {
+                return SuggestionContext.suggest(Looks.of(creature.mobId()).stream().map(LookDef::id), b);
             }
         } catch (CommandSyntaxException ignored) {
             // no entity typed yet: nothing to suggest
         }
         return b.buildFuture();
-    };
+    });
+
+    /** The context of a suggestion only the server answers: its source is always the server's own. */
+    @SuppressWarnings("unchecked")
+    private static CommandContext<CommandSourceStack> onServer(CommandContext<? extends SuggestionContext> c) {
+        return (CommandContext<CommandSourceStack>) (CommandContext<?>) c;
+    }
 
     private TeemingCommand() {}
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("teeming")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("guide")
                         .then(Commands.literal("reveal")
                                 .then(Commands.argument("players", EntityArgument.players())
-                                        .then(Commands.argument("mob", StringArgumentType.word()).suggests(MOBS_OR_ALL)
+                                        .then(Commands.argument("mob", StringArgument.word()).suggests(MOBS_OR_ALL)
                                                 .executes(c -> guide(c, true)))))
                         .then(Commands.literal("reset")
                                 .then(Commands.argument("players", EntityArgument.players())
-                                        .then(Commands.argument("mob", StringArgumentType.word()).suggests(MOBS_OR_ALL)
+                                        .then(Commands.argument("mob", StringArgument.word()).suggests(MOBS_OR_ALL)
                                                 .executes(c -> guide(c, false))))))
                 .then(Commands.literal("look")
                         .then(Commands.argument("entity", EntityArgument.entity())
-                                .then(Commands.argument("look", StringArgumentType.word()).suggests(LOOKS)
+                                .then(Commands.argument("look", StringArgument.word()).suggests(LOOKS)
                                         .executes(TeemingCommand::look))))
                 .then(Commands.literal("spawns")
-                        .then(Commands.argument("mob", StringArgumentType.word()).suggests(MOBS)
+                        .then(Commands.argument("mob", StringArgument.word()).suggests(MOBS)
                                 .executes(TeemingCommand::spawns))));
     }
 
@@ -94,7 +103,7 @@ public final class TeemingCommand {
     }
 
     private static int guide(CommandContext<CommandSourceStack> c, boolean reveal) throws CommandSyntaxException {
-        List<String> mobs = mobs(StringArgumentType.getString(c, "mob"), true);
+        List<String> mobs = mobs(StringArgument.getString(c, "mob"), true);
         Collection<ServerPlayer> players = EntityArgument.getPlayers(c, "players");
         for (ServerPlayer player : players) {
             FieldGuideProgress progress = FieldGuide.get(player).withRevealAt(TeemingConfig.killsToReveal());
@@ -110,7 +119,7 @@ public final class TeemingCommand {
 
     private static int look(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         Entity entity = EntityArgument.getEntity(c, "entity");
-        String look = StringArgumentType.getString(c, "look");
+        String look = StringArgument.getString(c, "look");
         if (!(entity instanceof TeemingCreature creature)) {
             c.getSource().sendFailure(Component.translatable("commands.teeming.look.not_teeming", entity.getDisplayName()));
             return 0;
@@ -126,7 +135,7 @@ public final class TeemingCommand {
     }
 
     private static int spawns(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        RosterStats.Entry mob = RosterStats.get(mobs(StringArgumentType.getString(c, "mob"), false).getFirst());
+        RosterStats.Entry mob = RosterStats.get(mobs(StringArgument.getString(c, "mob"), false).getFirst());
         CommandSourceStack source = c.getSource();
         Component name = Component.translatable("entity.teeming." + mob.id());
         if (!TeemingConfig.mobEnabled(mob.id()) || TeemingConfig.spawningDensity() <= 0) {

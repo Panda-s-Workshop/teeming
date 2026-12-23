@@ -16,7 +16,7 @@
   "spawners": [
     {
       "type": "teeming:shiverwraith",
-      "weight": 236,
+      "weight": 307,
       "count": {
         "type": "minecraft:uniform",
         "min_inclusive": 1,

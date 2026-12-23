@@ -51,8 +51,8 @@ public class MagmaTortoiseModel extends TeemingModel {
         backRight.yRot -= back;
         tail.yRot = Mth.sin(t * 0.07F) * 0.2F;
 
-        head.yRot = Mth.clamp(s.yRot, -50.0F, 50.0F) * DEG * 0.8F;
-        head.xRot = Mth.clamp(s.xRot, -30.0F, 8.0F) * DEG;           // it barely looks down: its face stays out of the lava
+        head.yRot = Math.clamp(s.yRot, -50.0F, 50.0F) * DEG * 0.8F;
+        head.xRot = Math.clamp(s.xRot, -30.0F, 8.0F) * DEG;           // it barely looks down: its face stays out of the lava
         neck.y += Mth.sin(t * 0.06F) * 0.3F;                         // breathing
         neck.xRot += Mth.sin(phase) * 0.04F * effort;                 // the head nods with the stroke
         shell.zRot = Mth.sin(phase) * 0.012F * effort;                // and the shell rocks a hair

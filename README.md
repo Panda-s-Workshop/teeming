@@ -4,7 +4,7 @@
 
 **Store page:** [CurseForge](https://www.curseforge.com/minecraft/mc-mods/teeming) · **Website:** [panda-s-workshop.github.io/teeming](https://panda-s-workshop.github.io/teeming/)
 
-A Minecraft 26.3 mod for NeoForge (26.3.0.89) and Fabric (Fabric Loader 0.19.5, Fabric API 0.161.0), Java 25.
+A Minecraft 26.4.1 mod for NeoForge (26.4.1.5-beta) and Fabric (Fabric Loader 0.20.1, Fabric API 0.170.1), Java 25.
 
 **90 new mobs across the Overworld, Nether and End, each with its own trick, a tell to read and a counter to learn.**
 20 Overworld, 30 Nether and 40 End mobs, a Field Guide that fills in as you meet them, rare trophies, signature materials
@@ -16,8 +16,8 @@ with real uses and twelve counter charms. It adds no biomes, structures or dimen
 
 | Loader | Needs |
 |---|---|
-| NeoForge | NeoForge 26.3.0.89 or newer for Minecraft 26.3 |
-| Fabric | Fabric Loader 0.19.5+, Fabric API 0.161.0+26.3 or newer |
+| NeoForge | NeoForge 26.4.1.5-beta or newer for Minecraft 26.4.1 |
+| Fabric | Fabric Loader 0.20.1+, Fabric API 0.170.1+26.4.1 or newer |
 
 ## Configuration
 

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(FoodData.class)
 public abstract class FoodDataMixin {
-    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isHurt()Z"))
+    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;canHealNaturally()Z"))
     private boolean teeming$noNaturalRegenWhileRotting(boolean hurt, ServerPlayer player) {
         return hurt && !VoidRotEffect.rotting(player);
     }

@@ -75,7 +75,7 @@ public class BlackstoneScuttlerModel extends TeemingModel {
     }
 
     private void idle(TeemingRenderState s, float t) {
-        eyes.yRot = Mth.clamp(s.yRot, -40.0F, 40.0F) * DEG * 0.6F;
+        eyes.yRot = Math.clamp(s.yRot, -40.0F, 40.0F) * DEG * 0.6F;
         eyes.y += Mth.sin(t * 0.08F) * 0.15F;
         float snip = (float) Math.pow(Math.max(0.0F, Mth.sin(t * 0.06F)), 6.0);        // now and then a claw opens and shuts
         fingerLeft.xRot -= snip * 0.4F;

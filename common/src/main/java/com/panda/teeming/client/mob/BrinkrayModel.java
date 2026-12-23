@@ -49,7 +49,7 @@ public class BrinkrayModel extends TeemingModel {
         float amp = stalk ? 1.4F : 1.0F;
         wings(Mth.sin(beat) * 0.13F * amp, Mth.sin(beat - 0.9F) * 0.2F * amp);
         body.y += Mth.sin(beat + Mth.HALF_PI) * 0.7F;
-        body.xRot = Mth.clamp(s.xRot, -30.0F, 30.0F) * DEG * 0.6F;          // nose down as it sinks, up as it climbs
+        body.xRot = Math.clamp(s.xRot, -30.0F, 30.0F) * DEG * 0.6F;          // nose down as it sinks, up as it climbs
         tail.yRot = Mth.sin(t * 0.12F) * 0.18F;
         tail.xRot += Mth.sin(t * 0.17F - 1.5F) * 0.06F;
         trailRight.yRot += Mth.sin(t * 0.21F) * 0.12F;

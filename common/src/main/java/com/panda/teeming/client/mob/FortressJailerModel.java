@@ -192,7 +192,7 @@ public class FortressJailerModel extends TeemingModel {
         p.x = c.x;
         p.y = c.y;
         p.z = c.z;
-        p.xRot = (float) Math.asin(Mth.clamp(dir.y, -1.0F, 1.0F));
+        p.xRot = (float) Math.asin(Math.clamp(dir.y, -1.0F, 1.0F));
         p.yRot = (float) Mth.atan2(-dir.x, -dir.z);
         p.zRot = 0.0F;
     }

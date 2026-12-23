@@ -49,7 +49,7 @@ public class VoidBloomModel extends TeemingModel {
             for (int i = 0; i < DRIPS; i++) drip[i] = 1.0F + 0.8F * k + 0.15F * beat;
         }
         if (s.deathTime > 0.0F) {
-            float d = Mth.clamp(s.deathTime / 40.0F, 0.0F, 1.0F);
+            float d = Math.clamp(s.deathTime / 40.0F, 0.0F, 1.0F);
             neck.xRot += 25.0F * DEG * d;                                      // the crook folds over
             bend.xRot += 20.0F * DEG * d;
             upper.xRot += 10.0F * DEG * d;

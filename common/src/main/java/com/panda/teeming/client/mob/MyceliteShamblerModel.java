@@ -75,7 +75,7 @@ public class MyceliteShamblerModel extends TeemingModel {
             cap.zScale = 1.0F + 0.15F * k;
         }
         if (s.deathTime > 0.0F && s.flag(MyceliteShambler.FLAG_BURSTING)) {
-            float k = Mth.clamp(s.deathTime / 20.0F, 0.0F, 1.0F);
+            float k = Math.clamp(s.deathTime / 20.0F, 0.0F, 1.0F);
             float throb = Mth.sin(s.deathTime * (0.6F + k * 1.4F)) * 0.08F * k;
             float grow = 1.0F + 0.3F * k + throb;
             cap.xScale = grow;

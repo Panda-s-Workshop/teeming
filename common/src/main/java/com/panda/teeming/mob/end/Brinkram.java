@@ -277,7 +277,7 @@ public class Brinkram extends TeemingMonster {
         DamageSource source = damageSources().mobAttack(this);
         float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * CHARGE_HIT;
         if (!victim.hurtServer(level, source, damage)) return;
-        double keep = (1.0 - Mth.clamp(victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0)) * Charms.endChargeThrow(victim);
+        double keep = (1.0 - Math.clamp(victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0)) * Charms.endChargeThrow(victim);
         if (keep > 0.0 && MechanicEvent.post(this, "throw", victim)) {
             Push.set(victim, new Vec3(chargeDir.x * KNOCKBACK_OUT * keep, KNOCKBACK_UP * keep, chargeDir.z * KNOCKBACK_OUT * keep));
         }

@@ -147,8 +147,8 @@ public class PrismbackModel extends TeemingModel {
         tail.yRot -= Mth.sin(a) * 0.25F * speed + Mth.sin(t * 0.07F) * 0.05F;
         tail2.yRot -= Mth.sin(a - 0.7F) * 0.3F * speed + Mth.sin(t * 0.07F - 0.6F) * 0.06F;
         tail3.yRot -= Mth.sin(a - 1.4F) * 0.35F * speed + Mth.sin(t * 0.07F - 1.2F) * 0.08F;
-        head.yRot += Mth.clamp(s.yRot, -40.0F, 40.0F) * DEG * 0.7F - Mth.sin(a) * 0.08F * speed;
-        head.xRot += Mth.clamp(s.xRot, -25.0F, 25.0F) * DEG * 0.5F;
+        head.yRot += Math.clamp(s.yRot, -40.0F, 40.0F) * DEG * 0.7F - Mth.sin(a) * 0.08F * speed;
+        head.xRot += Math.clamp(s.xRot, -25.0F, 25.0F) * DEG * 0.5F;
         body.y += Mth.sin(t * 0.09F) * 0.12F;                         // breathing
         if (s.attack > 0.0F) {                                        // the bite: a lunge and a gaping jaw
             float b = Mth.sin(s.attack * Mth.PI);

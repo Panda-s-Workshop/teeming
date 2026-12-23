@@ -483,7 +483,7 @@ public class Brinkray extends TeemingMonster {
                 hits++;
                 Vec3 across = ramDir.multiply(1, 0, 1);
                 across = across.lengthSqr() < 1.0E-6 ? heading : across.normalize();
-                double keep = (1.0 - Mth.clamp(victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0)) * Charms.endChargeThrow(victim);
+                double keep = (1.0 - Math.clamp(victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0)) * Charms.endChargeThrow(victim);
                 if (brink && keep > 0.0 && MechanicEvent.post(this, "throw", victim)) {
                     lastThrow = new Vec3(across.x * KNOCKBACK * keep, KNOCKBACK_UP * keep, across.z * KNOCKBACK * keep);
                 } else {
@@ -589,7 +589,7 @@ public class Brinkray extends TeemingMonster {
 
     private void face(Vec3 dir) {
         if (dir.lengthSqr() < 1.0E-6) return;
-        setXRot((float) Mth.clamp(-Mth.atan2(dir.y, dir.horizontalDistance()) * Mth.RAD_TO_DEG, -30.0, 30.0));
+        setXRot((float) Math.clamp(-Mth.atan2(dir.y, dir.horizontalDistance()) * Mth.RAD_TO_DEG, -30.0, 30.0));
         if (dir.horizontalDistanceSqr() < 1.0E-6) return;
         heading = dir.multiply(1, 0, 1).normalize();
         float yaw = (float) (Mth.atan2(dir.z, dir.x) * Mth.RAD_TO_DEG) - 90.0F;

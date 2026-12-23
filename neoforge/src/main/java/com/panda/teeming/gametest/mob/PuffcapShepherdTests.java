@@ -176,7 +176,7 @@ public final class PuffcapShepherdTests {
      * Failing the counter: the swell runs out and the pack is buffed. A hurt spider 3 blocks away gets Regeneration I
      * and Speed I for 100 ticks: 20 % faster at once, and Regeneration I's rate of healing: 1 at once, 1 more 50 ticks
      * later (Regeneration II would have healed 4 by then). A husk 5 blocks away gets Speed I too; like every undead
-     * mob it ignores Regeneration (vanilla's {@code ignores_poison_and_regen} tag).
+     * mob it ignores Regeneration (vanilla's {@code immune_to_regeneration} tag).
      */
     private static void packGetsBuffs(GameTestHelper helper) {
         PuffcapShepherd s = shepherd(helper);

@@ -186,7 +186,7 @@ public class FortressJailer extends TeemingMonster {
         setFacing(yaw);
         Vec3 s = shoulder(yaw);
         double across = Math.max(0.3, Math.hypot(point.x - s.x, point.z - s.z));
-        return Mth.clamp((float) (Mth.atan2(point.y - s.y, across) * Mth.RAD_TO_DEG), -MAX_PITCH, MAX_PITCH);
+        return Math.clamp((float) (Mth.atan2(point.y - s.y, across) * Mth.RAD_TO_DEG), -MAX_PITCH, MAX_PITCH);
     }
 
     private static Vec3 direction(float yaw, float pitchDeg) {
@@ -204,8 +204,8 @@ public class FortressJailer extends TeemingMonster {
 
     /** Tells clients the chain is {@code length} blocks from fist to head and runs at {@code pitchDeg}. */
     private void showChain(double length, float pitchDeg) {
-        int len = Mth.clamp((int) Math.round(length * 8.0 / getScale()), 0, FIELD_MASK);
-        int p = Mth.clamp(Math.round(pitchDeg) + 64, 0, FIELD_MASK);
+        int len = Math.clamp((int) Math.round(length * 8.0 / getScale()), 0, FIELD_MASK);
+        int p = Math.clamp(Math.round(pitchDeg) + 64, 0, FIELD_MASK);
         for (int i = 0; i < 7; i++) {
             setBit(LENGTH_BIT + i, (len >> i & 1) != 0);
             setBit(PITCH_BIT + i, (p >> i & 1) != 0);
@@ -408,7 +408,7 @@ public class FortressJailer extends TeemingMonster {
      * coming from the jailer like any mob's projectile (so the shield has to face it).
      */
     private boolean shieldBlocks(ServerLevel level, LivingEntity victim) {
-        return victim.applyItemBlocking(level, Shot.damage(this), SHIELD_WEIGHT) > 0.0F;
+        return victim.applyItemBlocking(level, Shot.damage(this), SHIELD_WEIGHT).orElse(0.0F) > 0.0F;
     }
 
     /** Drags the hooked victim one tick closer; once it stands next to the jailer, it is struck. */
@@ -468,7 +468,7 @@ public class FortressJailer extends TeemingMonster {
     /** A loose chain, missed, blocked or let go: it comes back in at REEL_SPEED, then the jailer is free again. */
     private void reel(ServerLevel level, double length, boolean dropped) {
         chain = null;
-        length = Mth.clamp(length, 0.0, RANGE);
+        length = Math.clamp(length, 0.0, RANGE);
         int ticks = Math.max(MIN_REEL_TICKS, Mth.ceil(length / REEL_SPEED));
         if (!startPhase(Step.REEL, ticks, null)) {
             finish();

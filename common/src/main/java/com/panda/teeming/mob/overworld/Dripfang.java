@@ -497,7 +497,7 @@ public class Dripfang extends TeemingMonster {
         }
         Vec3 across = new Vec3(to.x, 0.0, to.z);
         if (across.length() > CLIMB_DRIFT) across = across.normalize().scale(CLIMB_DRIFT);
-        setDeltaMovement(across.x, Mth.clamp(to.y, 0.0, CLIMB_SPEED), across.z);
+        setDeltaMovement(across.x, Math.clamp(to.y, 0.0, CLIMB_SPEED), across.z);
         if (core().elapsed() > 2 && verticalCollision && !verticalCollisionBelow) {
             // something overhead stopped it short of the spot: it grips that if it can
             Vec3 here = spotAbove(0.5);

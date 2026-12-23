@@ -100,7 +100,7 @@ public class SoulfireSeerModel extends TeemingModel {
             lay(pitch, length * PX, thick);
         } else if (s.phase == Step.FIRE.ordinal()) {
             // timed in ticks, so a pose held longer than the real beam shows its first moments, not its fade
-            float u = live ? Mth.clamp(tm / BEAM, 0.0F, 1.0F) : 0.2F;
+            float u = live ? Math.clamp(tm / BEAM, 0.0F, 1.0F) : 0.2F;
             float r = 1.0F - smooth(u * 2.0F);                                // the recoil is over in half the beam
             body.xRot -= 0.3F * r;                                              // thrown back by the recoil
             point(r, pitch);
@@ -111,7 +111,7 @@ public class SoulfireSeerModel extends TeemingModel {
             flame.xScale = 1.0F + 0.6F * r;
             flame.yScale = 1.0F + 0.5F * r;
             // full width for the first quarter, then it thins to a fading streak along the line of fire
-            float fade = Mth.clamp((u - 0.25F) / 0.75F, 0.0F, 1.0F);
+            float fade = Math.clamp((u - 0.25F) / 0.75F, 0.0F, 1.0F);
             float thick = 3.2F * (1.0F - fade) * (1.0F - fade) + 0.35F;
             lay(pitch, length * PX, thick);
         } else if (s.phase == Step.SNUFFED.ordinal()) {
@@ -164,7 +164,7 @@ public class SoulfireSeerModel extends TeemingModel {
         line.x = m.x;
         line.y = m.y;
         line.z = m.z;
-        line.xRot = (float) Math.asin(Mth.clamp(dir.y, -1.0F, 1.0F));
+        line.xRot = (float) Math.asin(Math.clamp(dir.y, -1.0F, 1.0F));
         line.yRot = (float) Mth.atan2(-dir.x, -dir.z);
         line.zRot = 0.0F;
         line.xScale = thick;

@@ -151,7 +151,7 @@ public class Lavaleaper extends TeemingMonster {
         }
         double depth = getFluidHeight(FluidTags.LAVA);
         double sink = core().in(Step.TELL) ? SINK_TELL : SINK_LURK;
-        double vy = Mth.clamp((depth - sink) * FLOAT_PULL, -MAX_RISE, MAX_RISE);
+        double vy = Math.clamp((depth - sink) * FLOAT_PULL, -MAX_RISE, MAX_RISE);
         Vec3 v = getDeltaMovement();
         if (!core().idle()) {
             setDeltaMovement(0.0, vy, 0.0);                     // in the tell (or posed) it holds its spot
@@ -484,7 +484,7 @@ public class Lavaleaper extends TeemingMonster {
         double vx = horizontalCollision ? 0.0 : flight.x, vz = horizontalCollision ? 0.0 : flight.z;
         setDeltaMovement(vx, flight.y, vz);
         float pitch = (float) (-Mth.atan2(flight.y, Math.max(0.05, Math.sqrt(vx * vx + vz * vz))) * Mth.RAD_TO_DEG);
-        setXRot(Mth.clamp(pitch, -60.0F, 60.0F));
+        setXRot(Math.clamp(pitch, -60.0F, 60.0F));
         flight = new Vec3(vx, flight.y - GRAVITY, vz);
     }
 

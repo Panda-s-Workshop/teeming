@@ -10,6 +10,7 @@ import com.panda.teeming.mob.TeemingMonster;
 import com.panda.teeming.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -57,6 +58,8 @@ public class MireGulper extends TeemingMonster {
     /** IDLE (lying in wait), bubbles rising (tell), holding a victim, stunned after spitting one out, settling down. */
     public enum Step implements Phase { IDLE, TELL, SWALLOW, STUNNED, RECOVER }
 
+    /** Rising bubbles that pop only at the surface, not on their way up. */
+    private static final BubbleColumnUpParticleOptions NO_POP = new BubbleColumnUpParticleOptions(0.0F);
     public static final int TELL_TICKS = 20;              // bubbles boil up over it for 1 s
     public static final double TELL_RANGE = 1.5;          // it starts once its prey is this close across
     public static final double LUNGE_REACH = 2.5;         // prey still this close across when the bubbles stop is swallowed
@@ -280,7 +283,7 @@ public class MireGulper extends TeemingMonster {
             return;
         }
         double low = getY() + 0.4;
-        level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, getX(), (low + surface) / 2.0, getZ(), count, 0.45,
+        level.sendParticles(NO_POP, getX(), (low + surface) / 2.0, getZ(), count, 0.45,
                 Math.max(0.05, (surface - low) / 2.0), 0.45, 0.05);
         level.sendParticles(ParticleTypes.BUBBLE_POP, getX(), surface + 0.02, getZ(), count, 0.5, 0.0, 0.5, 0.02);
         level.sendParticles(ParticleTypes.SPLASH, getX(), surface + 0.05, getZ(), Math.max(1, count / 2), 0.5, 0.0, 0.5, 0.0);

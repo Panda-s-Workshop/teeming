@@ -176,7 +176,7 @@ public class MoteSwarm extends TeemingMonster {
     /** The motes it has left: one for every thirtieth of its health, rounded up; none once it is dead. */
     public int motes() {
         if (isDeadOrDying() || getMaxHealth() <= 0.0F) return 0;
-        return Mth.clamp(Mth.ceil(MOTES * getHealth() / getMaxHealth() - 1.0E-4F), 1, MOTES);
+        return Math.clamp(Mth.ceil(MOTES * getHealth() / getMaxHealth() - 1.0E-4F), 1, MOTES);
     }
 
     /** The motes the model draws, read from the synced flags (both sides). */

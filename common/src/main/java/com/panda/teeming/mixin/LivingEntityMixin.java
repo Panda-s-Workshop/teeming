@@ -3,6 +3,7 @@ package com.panda.teeming.mixin;
 import com.panda.teeming.charm.Charms;
 import com.panda.teeming.effect.HeavyEffect;
 import com.panda.teeming.effect.VoidRotEffect;
+import com.panda.teeming.mob.end.Levimoth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * The status effects' rules that live where vanilla decides them: Void Rot halves every heal, Heavy refuses
  * Levitation and Slow Falling and takes away Jump Boost's lift, and the Grounding Charm shortens a Teeming mob's
- * Levitation.
+ * Levitation. A Levimoth's own refusal of Levitation is here too, as vanilla's check can't be overridden.
  */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
@@ -36,10 +37,11 @@ public abstract class LivingEntityMixin {
         return Charms.levitation((LivingEntity) (Object) this, instance, source);
     }
 
-    /** A Heavy creature takes neither Levitation nor Slow Falling, from any source. */
+    /** A Heavy creature takes neither Levitation nor Slow Falling, from any source, and a Levimoth no Levitation. */
     @Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true)
-    private void teeming$heavyRefusesLift(MobEffectInstance instance, CallbackInfoReturnable<Boolean> cir) {
-        if (HeavyEffect.refuses((LivingEntity) (Object) this, instance)) cir.setReturnValue(false);
+    private void teeming$refusesLift(MobEffectInstance instance, CallbackInfoReturnable<Boolean> cir) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (HeavyEffect.refuses(self, instance) || Levimoth.refuses(self, instance)) cir.setReturnValue(false);
     }
 
     /** Heavy leaves no jump at all: its jump-strength modifier zeroes the jump, and Jump Boost adds nothing on top. */

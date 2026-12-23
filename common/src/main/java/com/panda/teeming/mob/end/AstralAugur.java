@@ -399,7 +399,7 @@ public class AstralAugur extends TeemingMonster {
     }
 
     private void setMotesLost(int lost) {
-        motesLost = Mth.clamp(lost, 0, MOTES - MIN_MOTES);
+        motesLost = Math.clamp(lost, 0, MOTES - MIN_MOTES);
         int flags = core().flags();
         for (int bit = 0; bit < 2; bit++) {
             boolean on = (motesLost >> bit & 1) != 0;
@@ -747,7 +747,7 @@ public class AstralAugur extends TeemingMonster {
         /** How full the marks are at game time {@code now}: 0 as they open, 1 once they are due. */
         public float fill(long now) {
             if (marks.isEmpty()) return 0.0F;
-            return (float) Mth.clamp((double) (now - start) / (double) (end - start), 0.0, 1.0);
+            return (float) Math.clamp((double) (now - start) / (double) (end - start), 0.0, 1.0);
         }
 
         /** Draws the marks filling; true once they are due (full and still down). Call every tick. */

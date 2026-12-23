@@ -287,7 +287,7 @@ public class Hushwing extends TeemingMonster {
     private void cue(ServerLevel level, Vec3 from, SoundEvent sound) {
         playSound(sound, 1.0F, 0.95F + random.nextFloat() * 0.1F);
         level.sendParticles(RING, false, true, getX(), getY() + getBbHeight() + 0.15, getZ(), 1, 0.0, 0.0, 0.0, 0.0);
-        int travel = Mth.clamp((int) Math.round(from.distanceTo(position()) * 1.5), 4, 24);
+        int travel = Math.clamp((int) Math.round(from.distanceTo(position()) * 1.5), 4, 24);
         level.sendParticles(new VibrationParticleOption(new EntityPositionSource(this, getBbHeight() * 0.5F), travel), false, true,
                 from.x, from.y, from.z, 1, 0.0, 0.0, 0.0, 0.0);
     }

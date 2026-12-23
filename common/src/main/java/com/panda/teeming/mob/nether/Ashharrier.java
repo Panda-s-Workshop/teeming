@@ -269,7 +269,7 @@ public class Ashharrier extends TeemingMonster {
         Vec3 to = want.subtract(position());
         Vec3 across = new Vec3(to.x, 0, to.z);
         if (across.length() > CIRCLE_SPEED) across = across.normalize().scale(CIRCLE_SPEED);
-        double up = Mth.clamp(to.y * 0.25, -CLIMB_SPEED, CLIMB_SPEED);
+        double up = Math.clamp(to.y * 0.25, -CLIMB_SPEED, CLIMB_SPEED);
         Vec3 v = getDeltaMovement();
         setDeltaMovement(Mth.lerp(0.35, v.x, across.x), up, Mth.lerp(0.35, v.z, across.z));
         face(getDeltaMovement().multiply(1, 0, 1), 0.0F);
@@ -412,7 +412,7 @@ public class Ashharrier extends TeemingMonster {
             }
         }
         setDeltaMovement(across.x, step.y, across.z);
-        face(getDeltaMovement(), (float) Mth.clamp(pitchOf(getDeltaMovement()), 20.0, 85.0));
+        face(getDeltaMovement(), (float) Math.clamp(pitchOf(getDeltaMovement()), 20.0, 85.0));
         flight = new Vec3(across.x, Math.max(-1.8, step.y - GRAVITY), across.z);
         if (core().elapsed() % 2 == 0) level.sendParticles(ASH, true, true, getX(), getY() + getBbHeight() * 0.7, getZ(), 1, 0.2, 0.2, 0.2, 0.0);
     }
@@ -423,7 +423,7 @@ public class Ashharrier extends TeemingMonster {
      */
     private void strike(ServerLevel level, LivingEntity victim) {
         float attack = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
-        if (victim.applyItemBlocking(level, damageSources().mobAttack(this), attack) > 0.0F) {
+        if (victim.applyItemBlocking(level, damageSources().mobAttack(this), attack).orElse(0.0F) > 0.0F) {
             stun(level);
             return;
         }
@@ -525,7 +525,7 @@ public class Ashharrier extends TeemingMonster {
         }
         double share = Math.min(1.0, (core().elapsed() + 1) / (double) LIFT_TICKS);
         double wantY = liftFrom + lift * share + v.getBbHeight() - GRIP;
-        setDeltaMovement(0.0, Mth.clamp(wantY - getY(), 0.0, 1.0), 0.0);
+        setDeltaMovement(0.0, Math.clamp(wantY - getY(), 0.0, 1.0), 0.0);
         if (core().elapsed() % 3 == 0) level.sendParticles(ASH, true, true, getX(), getY() + 0.3, getZ(), 2, 0.6, 0.1, 0.6, 0.0);
     }
 

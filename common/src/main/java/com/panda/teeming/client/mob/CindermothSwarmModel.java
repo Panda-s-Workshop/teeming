@@ -64,7 +64,7 @@ public class CindermothSwarmModel extends TeemingModel {
             shape.beat = 3.0F;
             shape.lift = 0.95F;
         } else if (s.phase == Step.SCATTER.ordinal()) {
-            float p = Mth.clamp(s.progress, 0.0F, 1.0F);
+            float p = Math.clamp(s.progress, 0.0F, 1.0F);
             float burst = p < 0.15F ? smooth(p / 0.15F) : smooth((1.0F - p) / 0.85F);
             shape.spread = 1.0F + 1.8F * burst;                            // flung outward, then drifting back
             shape.jitter = 1.5F + 2.0F * burst;

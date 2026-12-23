@@ -679,22 +679,22 @@ public class AbyssAngler extends TeemingMonster {
             t = 0.0;
         } else if (a <= 1.0E-12) {
             s = 0.0;
-            t = Mth.clamp(f / e, 0.0, 1.0);
+            t = Math.clamp(f / e, 0.0, 1.0);
         } else {
             double c = d1.dot(r);
             if (e <= 1.0E-12) {
                 t = 0.0;
-                s = Mth.clamp(-c / a, 0.0, 1.0);
+                s = Math.clamp(-c / a, 0.0, 1.0);
             } else {
                 double b = d1.dot(d2), denom = a * e - b * b;
-                s = denom > 1.0E-12 ? Mth.clamp((b * f - c * e) / denom, 0.0, 1.0) : 0.0;
+                s = denom > 1.0E-12 ? Math.clamp((b * f - c * e) / denom, 0.0, 1.0) : 0.0;
                 t = (b * s + f) / e;
                 if (t < 0.0) {
                     t = 0.0;
-                    s = Mth.clamp(-c / a, 0.0, 1.0);
+                    s = Math.clamp(-c / a, 0.0, 1.0);
                 } else if (t > 1.0) {
                     t = 1.0;
-                    s = Mth.clamp((b - c) / a, 0.0, 1.0);
+                    s = Math.clamp((b - c) / a, 0.0, 1.0);
                 }
             }
         }
@@ -749,7 +749,7 @@ public class AbyssAngler extends TeemingMonster {
     // ---- the synced line -------------------------------------------------------------------------------------------
 
     private void setThickness(int t) {
-        setBits(THICK_SHIFT, 2, Mth.clamp(t, 1, 3));
+        setBits(THICK_SHIFT, 2, Math.clamp(t, 1, 3));
     }
 
     /** The rim's thickness, 1..3, from the synced flags (the model reaches the lantern over it). */
@@ -769,7 +769,7 @@ public class AbyssAngler extends TeemingMonster {
 
     private static int quarter(double v) {
         int max = (1 << COMPONENT_BITS - 1) - 1;
-        return Mth.clamp((int) Math.round(v / LINE_UNIT), -max - 1, max) & ((1 << COMPONENT_BITS) - 1);
+        return Math.clamp((int) Math.round(v / LINE_UNIT), -max - 1, max) & ((1 << COMPONENT_BITS) - 1);
     }
 
     private void setBits(int shift, int count, int value) {

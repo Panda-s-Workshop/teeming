@@ -58,7 +58,7 @@ public class PhantasmLanternModel extends TeemingModel {
             flame.yRot += s.phaseTime * 0.6F * k;                            // and it spins
         } else if (s.phase == Step.RELEASE.ordinal()) {
             float k = 1.0F - smooth(s.progress);
-            float burst = Mth.sin(Mth.clamp(s.progress * 2.0F, 0.0F, 1.0F) * Mth.PI);
+            float burst = Mth.sin(Math.clamp(s.progress * 2.0F, 0.0F, 1.0F) * Mth.PI);
             hood.xRot += -0.6F * k + 0.25F * burst;                          // the cowl snaps forward again
             tip.xRot -= 0.2F * k;
             body.y -= 1.2F * k - 0.6F * burst;                               // a recoil as the flame bursts

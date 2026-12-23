@@ -65,7 +65,7 @@ public class ExileWraithModel extends TeemingModel {
 
         if (s.phase == Step.TELL.ordinal()) {
             float k = smooth(tm / 5.0F);
-            float fill = Mth.clamp(s.progress, 0.0F, 1.0F);
+            float fill = Math.clamp(s.progress, 0.0F, 1.0F);
             body.y -= 1.5F * k;                                                  // it rears up
             body.xRot -= 0.1F * k;
             hood.xRot = Mth.lerp(k, hood.xRot, 0.3F);                            // the hood tips toward the circle

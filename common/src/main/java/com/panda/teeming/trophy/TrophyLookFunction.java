@@ -9,6 +9,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -25,6 +26,10 @@ public class TrophyLookFunction extends LootItemConditionalFunction {
     public MapCodec<TrophyLookFunction> codec() {
         return MAP_CODEC;
     }
+
+    /** Nothing to check: without a mob the trophy keeps its look. */
+    @Override
+    protected void validateCustom(ValidationContext context) {}
 
     @Override
     protected ItemStack run(ItemStack stack, LootContext context) {

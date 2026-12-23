@@ -82,7 +82,7 @@ public class VigilOwlModel extends TeemingModel {
             wings(0.25F * k, 0.0F);
             eyes(1.0F, 1.0F - 0.4F * k);                                   // eyes narrowed to a glare
         } else if (s.phase == Step.PECK.ordinal()) {
-            float k = Mth.sin(Mth.clamp(s.progress, 0.0F, 1.0F) * Mth.PI);
+            float k = Mth.sin(Math.clamp(s.progress, 0.0F, 1.0F) * Mth.PI);
             head.xRot += 0.25F * k;                                        // the head thrust forward and down
             head.z -= 1.2F * k;
             body.xRot += 0.15F * k;

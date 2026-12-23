@@ -94,9 +94,9 @@ public class AurovoreModel extends TeemingModel {
         tail.yRot -= Mth.sin(a) * 0.25F * speed + Mth.sin(t * 0.08F) * 0.06F;
         tail2.yRot -= Mth.sin(a - 0.7F) * 0.3F * speed + Mth.sin(t * 0.08F - 0.6F) * 0.08F;
         tail3.xRot += Mth.sin(t * 0.06F) * 0.1F;
-        neck.yRot += Mth.clamp(s.yRot, -45.0F, 45.0F) * DEG * 0.6F;
-        head.yRot += Mth.clamp(s.yRot, -45.0F, 45.0F) * DEG * 0.4F;
-        head.xRot += Mth.clamp(s.xRot, -30.0F, 30.0F) * DEG * 0.6F;
+        neck.yRot += Math.clamp(s.yRot, -45.0F, 45.0F) * DEG * 0.6F;
+        head.yRot += Math.clamp(s.yRot, -45.0F, 45.0F) * DEG * 0.4F;
+        head.xRot += Math.clamp(s.xRot, -30.0F, 30.0F) * DEG * 0.6F;
         neck.xRot += Mth.cos(a * 2.0F) * 0.05F * speed;                  // the head bobs as it trots
         pouch.y += Mth.sin(t * 0.12F) * 0.25F;                           // the pouch swells and sags with each breath
         nose.xRot += Mth.sin(t * 0.21F) * 0.04F;

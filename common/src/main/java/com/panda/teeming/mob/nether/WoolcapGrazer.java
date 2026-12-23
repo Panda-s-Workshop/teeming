@@ -22,7 +22,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -399,7 +398,7 @@ public class WoolcapGrazer extends TeemingAnimal implements Shearable {
         if (last != null && level.getGameTime() - last < BUMP_COOLDOWN) return;
         bumped.put(victim.getUUID(), level.getGameTime());
         if (!MechanicEvent.post(this, "bump", victim)) return;
-        double resist = Mth.clamp(victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
+        double resist = Math.clamp(victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
         if (resist >= 1.0) return;
         double charm = Charms.chargeThrow(victim);
         Push.away(victim, position(), KNOCKBACK * (1.0 - resist) * charm, KNOCKBACK_LIFT * charm);

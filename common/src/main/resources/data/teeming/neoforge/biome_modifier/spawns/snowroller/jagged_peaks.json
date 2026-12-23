@@ -16,7 +16,7 @@
   "spawners": [
     {
       "type": "teeming:snowroller",
-      "weight": 118,
+      "weight": 149,
       "count": {
         "type": "minecraft:uniform",
         "min_inclusive": 1,

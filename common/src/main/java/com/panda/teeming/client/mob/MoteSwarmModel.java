@@ -36,7 +36,7 @@ public class MoteSwarmModel extends TeemingModel {
             // the rig's spot, round the cloud's middle (model y runs down: up is -y)
             float x = m.x, up = -m.y, z = m.z;
             radius[i] = Mth.sqrt(x * x + up * up + z * z);
-            polar[i] = radius[i] < 1.0E-3F ? 0.0F : (float) Math.acos(Mth.clamp(up / radius[i], -1.0F, 1.0F));
+            polar[i] = radius[i] < 1.0E-3F ? 0.0F : (float) Math.acos(Math.clamp(up / radius[i], -1.0F, 1.0F));
             azimuth[i] = (float) Mth.atan2(z, x);
             pace[i] = 0.75F + 0.5F * ((i * 7) % 11) / 10.0F;              // each its own speed
             beat[i] = i * 2.39996F;                                        // golden angle: no two in step
@@ -60,11 +60,11 @@ public class MoteSwarmModel extends TeemingModel {
             size = 1.3F;
             coreSize = 1.25F + 0.2F * Mth.sin(t * 1.3F);
         } else if (s.phase == Step.LOOSEN.ordinal()) {
-            float p = Mth.clamp(s.progress, 0.0F, 1.0F);
+            float p = Math.clamp(s.progress, 0.0F, 1.0F);
             spread = 1.3F - 0.3F * smooth(p);                              // flung wide, then settling back
             swirl = 0.12F - 0.07F * smooth(p);
         }
-        float dying = Mth.clamp(s.deathTime / 14.0F, 0.0F, 1.0F);
+        float dying = Math.clamp(s.deathTime / 14.0F, 0.0F, 1.0F);
         spread *= 1.0F + 1.8F * dying;                                     // dying, the motes fly apart and wink out
         size *= 1.0F - dying;
         boolean ember = "ember_motes".equals(s.look);
