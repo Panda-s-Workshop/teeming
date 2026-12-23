@@ -19,6 +19,8 @@ with real uses and twelve counter charms. It adds no biomes, structures or dimen
 | NeoForge | NeoForge 26.4.1.5-beta or newer for Minecraft 26.4.1 |
 | Fabric | Fabric Loader 0.20.1+, Fabric API 0.170.1+26.4.1 or newer |
 
+For Minecraft 26.3, use 0.1.0-beta.1 (branch `26.3`). Its spawn eggs don't work; that is fixed from 0.1.0-beta.2 on.
+
 ## Configuration
 
 The server's settings apply to everyone; clients only show the Field Guide's kill count. NeoForge keeps them in
